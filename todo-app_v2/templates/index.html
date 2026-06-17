@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>To-Do App</title>
+
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='style.css') }}">
+</head>
+
+<body>
+
+<div class="container">
+
+    <h1>🚀 My To-Do List</h1>
+
+    <!-- Statistics -->
+    <div class="stats-container">
+
+        <div class="stat-box">
+            <h2>Total</h2>
+            <p>{{ total_tasks }}</p>
+        </div>
+
+        <div class="stat-box">
+            <h2>Completed</h2>
+            <p>{{ completed_tasks }}</p>
+        </div>
+
+        <div class="stat-box">
+            <h2>Pending</h2>
+            <p>{{ pending_tasks }}</p>
+        </div>
+
+    </div>
+
+    <!-- Search -->
+    <form action="/" method="GET">
+        <input type="text"
+               name="search"
+               placeholder="🔍 Search Tasks"
+               value="{{ search }}">
+        <button type="submit">Search</button>
+    </form>
+
+    <!-- Add Task -->
+    <form action="/add" method="POST">
+
+        <input type="text" name="title" placeholder="Enter Task" required>
+
+        <input type="date" name="deadline">
+
+        <select name="priority">
+            <option value="High">🔴 High</option>
+            <option value="Medium" selected>🟡 Medium</option>
+            <option value="Low">🟢 Low</option>
+        </select>
+
+        <button type="submit">Add Task</button>
+    </form>
+
+    <hr>
+
+    <!-- Task List -->
+    <ul>
+
+        {% if tasks|length == 0 %}
+            <p style="text-align:center; color:gray;">
+                😴 No tasks found. Add your first task!
+            </p>
+        {% endif %}
+
+        {% for task in tasks %}
+
+        <li>
+
+            <!-- TITLE (FIXED) -->
+            <strong>
+            {% if task["completed"] == 1 %}
+                <s>{{ task["title"] }}</s>
+            {% else %}
+                {{ task["title"] }}
+            {% endif %}
+            </strong>
+
+            <br><br>
+
+            <!-- PRIORITY -->
+            Priority:
+            {% if task["priority"] == "High" %}
+                <span class="badge-high">HIGH</span>
+            {% elif task["priority"] == "Medium" %}
+                <span class="badge-medium">MEDIUM</span>
+            {% else %}
+                <span class="badge-low">LOW</span>
+            {% endif %}
+
+            <br><br>
+
+            <!-- DEADLINE -->
+            Deadline:
+            {% if task["deadline"] %}
+                {{ task["deadline"] }}
+            {% else %}
+                <span style="color:gray;">No deadline</span>
+            {% endif %}
+
+            <br><br>
+
+            <!-- ACTIONS -->
+            <a href="/toggle/{{ task['id'] }}" class="action-btn complete-btn">
+                {% if task["completed"] == 1 %}
+                    ↩ Undo
+                {% else %}
+                    ✓ Complete
+                {% endif %}
+            </a>
+
+            <a href="/edit/{{ task['id'] }}" class="action-btn edit-btn">
+                ✏ Edit
+            </a>
+
+            <a href="/delete/{{ task['id'] }}" class="action-btn delete-btn">
+                🗑 Delete
+            </a>
+
+        </li>
+
+        {% endfor %}
+
+    </ul>
+
+</div>
+
+</body>
+</html>

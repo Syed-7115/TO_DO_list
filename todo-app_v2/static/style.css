@@ -1,0 +1,142 @@
+body {
+    font-family: Arial, sans-serif;
+    background: #f4f6f9;
+    margin: 0;
+    padding: 20px;
+}
+
+/* ✅ UPDATED CONTAINER */
+.container {
+    max-width: 1000px;
+    margin: auto;
+}
+
+h1 {
+    text-align: center;
+    color: #333;
+}
+
+/* Statistics Cards */
+.stats-container {
+    display: flex;
+    gap: 15px;
+    margin-bottom: 20px;
+}
+
+.stat-box {
+    flex: 1;
+    background: white;
+    padding: 20px;
+    text-align: center;
+    border-radius: 10px;
+    box-shadow: 0px 2px 8px rgba(0,0,0,0.1);
+}
+
+.stat-box h2 {
+    margin: 0;
+}
+
+.stat-box p {
+    font-size: 20px;
+    font-weight: bold;
+}
+
+/* Forms */
+form {
+    margin-bottom: 15px;
+}
+
+input,
+select,
+button {
+    padding: 10px;
+    border-radius: 6px;
+    border: 1px solid #ccc;
+}
+
+/* BUTTON BASE */
+button {
+    background: #0d6efd;
+    color: white;
+    border: none;
+    cursor: pointer;
+    transition: 0.3s ease;
+}
+
+/* ✅ Button hover improvement */
+button:hover {
+    background: #0b5ed7;
+    transform: scale(1.03);
+}
+
+/* Task List */
+ul {
+    list-style: none;
+    padding: 0;
+}
+
+/* ✅ UPDATED TASK CARD */
+li {
+    background: white;
+    padding: 20px;
+    margin-bottom: 15px;
+    border-radius: 10px;
+    box-shadow: 0px 2px 8px rgba(0,0,0,0.1);
+    transition: all 0.3s ease;
+}
+
+/* ✅ PROFESSIONAL HOVER EFFECT */
+li:hover {
+    transform: translateY(-5px);
+    box-shadow: 0px 6px 18px rgba(0,0,0,0.15);
+}
+
+/* Priority Badges */
+.badge-high {
+    background: #dc3545;
+    color: white;
+    padding: 5px 10px;
+    border-radius: 20px;
+}
+
+.badge-medium {
+    background: #ffc107;
+    color: black;
+    padding: 5px 10px;
+    border-radius: 20px;
+}
+
+.badge-low {
+    background: #198754;
+    color: white;
+    padding: 5px 10px;
+    border-radius: 20px;
+}
+
+/* Action Buttons */
+.action-btn {
+    text-decoration: none;
+    padding: 8px 12px;
+    border-radius: 5px;
+    color: white;
+    margin-right: 5px;
+    transition: 0.3s;
+}
+
+/* Hover for action buttons */
+.action-btn:hover {
+    opacity: 0.85;
+    transform: scale(1.05);
+}
+
+.complete-btn {
+    background: #198754;
+}
+
+.edit-btn {
+    background: #0d6efd;
+}
+
+.delete-btn {
+    background: #dc3545;
+}
